@@ -1,4 +1,7 @@
 import os
+from io import BytesIO
+
+import xlwt
 
 from pyexcel_xls import get_data
 from pyexcel_xls.xlsr import MergedCell
@@ -80,3 +83,17 @@ def test_merged_cell_class():
 
 def get_fixture(file_name):
     return os.path.join("tests", "fixtures", file_name)
+
+
+def test_merged_zero_across_rows_and_columns():
+    stream = BytesIO()
+    book = xlwt.Workbook()
+    sheet = book.add_sheet("Totals")
+    sheet.write_merge(0, 1, 0, 1, 0)
+    sheet.write(0, 2, "A")
+    sheet.write(1, 2, "B")
+    book.save(stream)
+    stream.seek(0)
+
+    data = get_data(stream, detect_merged_cells=True, library="pyexcel-xls")
+    assert data["Totals"] == [[0, 0, "A"], [0, 0, "B"]]
