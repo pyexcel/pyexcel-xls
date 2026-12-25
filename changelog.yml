@@ -2,6 +2,12 @@ name: pyexcel-xls
 organisation: pyexcel
 releases:
 - changes:
+  - action: Fixed
+    details:
+    - 'Hidden columns and rows outside the data no longer truncate the sheet'
+  date: tbd
+  version: 0.7.2
+- changes:
   - action: Removed
     details:
     - "`#52`: remove xlsm support for xlrd > 2.0.0"
