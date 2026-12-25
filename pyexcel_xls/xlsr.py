@@ -64,10 +64,11 @@ class XLSheet(ISheet):
                 merged_cells.register_cells(self.__merged_cells)
         if keywords.get("skip_hidden_row_and_column") is True:
             for col_index, info in self.xls_sheet.colinfo_map.items():
-                if info.hidden == 1:
+                # formatting can cover columns beyond the data
+                if info.hidden == 1 and col_index < sheet.ncols:
                     self.__hidden_cols.append(col_index)
             for row_index, info in self.xls_sheet.rowinfo_map.items():
-                if info.hidden == 1:
+                if info.hidden == 1 and row_index < sheet.nrows:
                     self.__hidden_rows.append(row_index)
 
     @property
