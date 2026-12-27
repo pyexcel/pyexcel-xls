@@ -6,12 +6,12 @@ jobs:
 
   test:
     name:  ${{ matrix.os }} / ${{ matrix.python_version }}
-    runs-on: ${{ matrix.os }}-latest 
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         os: [Ubuntu]
-        python_version: ["3.9.16"]
+        python_version: ["3.9.25", "3.12.12", "3.13.9", "3.14.1"]
 
     steps:
       - uses: actions/checkout@v2
