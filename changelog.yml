@@ -5,7 +5,8 @@ releases:
   - action: Fixed
     details:
     - "`#56`: allow date_mode to override the workbook date system without duplicate arguments"
-  version: unreleased
+  date: 27.12.2026
+  version: 0.7.2
 - changes:
   - action: Removed
     details:
