@@ -2,6 +2,11 @@ name: pyexcel-xls
 organisation: pyexcel
 releases:
 - changes:
+  - action: Fixed
+    details:
+    - "`#56`: allow date_mode to override the workbook date system without duplicate arguments"
+  version: unreleased
+- changes:
   - action: Removed
     details:
     - "`#52`: remove xlsm support for xlrd > 2.0.0"
