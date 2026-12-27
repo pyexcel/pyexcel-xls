@@ -5,6 +5,9 @@ releases:
   - action: Fixed
     details:
     - "`#56`: allow date_mode to override the workbook date system without duplicate arguments"
+  - action: updated
+    details:
+    - Preserve boolean cell types when reading and writing back an XLS workbook.
   version: unreleased
 - changes:
   - action: Removed
