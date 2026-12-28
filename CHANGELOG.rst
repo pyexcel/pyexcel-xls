@@ -8,6 +8,10 @@ unreleased - tbd
 
 #. Preserve boolean cell types when reading and writing back an XLS workbook.
 
+**Fixed**
+
+#. Hidden columns and rows outside the data no longer truncate the sheet
+
 0.7.2 - 27.12.2026
 --------------------------------------------------------------------------------
 
