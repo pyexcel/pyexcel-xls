@@ -2,6 +2,12 @@ name: pyexcel-xls
 organisation: pyexcel
 releases:
 - changes:
+  - action: updated
+    details:
+    - Preserve boolean cell types when reading and writing back an XLS workbook.
+  date: tbd
+  version: unreleased
+- changes:
   - action: Fixed
     details:
     - "`#56`: allow date_mode to override the workbook date system without duplicate arguments"

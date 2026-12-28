@@ -97,6 +97,8 @@ class XLSheet(ISheet):
         elif cell_type == xlrd.XL_CELL_NUMBER and self.__auto_detect_int:
             if has_no_digits_in_float(value):
                 value = int(value)
+        elif cell_type == xlrd.XL_CELL_BOOLEAN:
+            value = bool(value)
         elif cell_type == xlrd.XL_CELL_ERROR:
             value = DEFAULT_ERROR_VALUE
 
