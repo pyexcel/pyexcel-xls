@@ -5,6 +5,9 @@ releases:
   - action: updated
     details:
     - Preserve boolean cell types when reading and writing back an XLS workbook.
+  - action: Fixed
+    details:
+    - 'Hidden columns and rows outside the data no longer truncate the sheet'
   date: tbd
   version: unreleased
 - changes:
