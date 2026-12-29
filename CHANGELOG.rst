@@ -12,6 +12,8 @@ unreleased - tbd
 **Fixed**
 
 #. Hidden columns and rows outside the data no longer truncate the sheet
+#. Read durations that are not valid calendar dates, such as 30 hours, as
+   timedelta
 
 0.7.2 - 27.12.2026
 --------------------------------------------------------------------------------
