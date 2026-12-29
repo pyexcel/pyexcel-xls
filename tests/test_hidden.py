@@ -39,3 +39,18 @@ def test_hidden_indices_outside_the_data(tmp_path, axis):
     data = get_data(file_name, skip_hidden_row_and_column=True)
 
     assert data["s"] == [[1, 1, 1]] * 3
+
+
+@pytest.mark.parametrize("skip_hidden", [False, True])
+def test_ragged_rows_with_hidden_column(tmp_path, skip_hidden):
+    book = xlwt.Workbook()
+    sheet = book.add_sheet("s")
+    sheet.col(1).hidden = True
+    sheet.write(0, 0, "short")
+    sheet.write(2, 2, "last")
+    path = str(tmp_path / "ragged.xls")
+    book.save(path)
+
+    options = {"skip_hidden_row_and_column": skip_hidden}
+    expected = get_data(path, **options)
+    assert get_data(path, ragged_rows=True, **options) == expected
