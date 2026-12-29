@@ -8,6 +8,7 @@
     :license: New BSD License
 """
 
+import re
 import datetime
 
 import xlrd
@@ -26,6 +27,8 @@ XLS_KEYWORDS = [
     "ragged_rows",
 ]
 DEFAULT_ERROR_VALUE = "#N/A"
+# [h], [mm] and so on count past a full day, hour or minute
+ELAPSED_TIME = re.compile(r"\[(h+|m+|s+)\]", re.IGNORECASE)
 
 
 class MergedCell(object):
@@ -64,10 +67,11 @@ class XLSheet(ISheet):
                 merged_cells.register_cells(self.__merged_cells)
         if keywords.get("skip_hidden_row_and_column") is True:
             for col_index, info in self.xls_sheet.colinfo_map.items():
-                if info.hidden == 1:
+                # formatting can cover columns beyond the data
+                if info.hidden == 1 and col_index < sheet.ncols:
                     self.__hidden_cols.append(col_index)
             for row_index, info in self.xls_sheet.rowinfo_map.items():
-                if info.hidden == 1:
+                if info.hidden == 1 and row_index < sheet.nrows:
                     self.__hidden_rows.append(row_index)
 
     @property
@@ -89,14 +93,29 @@ class XLSheet(ISheet):
         """
         if self._keywords.get("skip_hidden_row_and_column") is True:
             row, column = self._offset_hidden_indices(row, column)
-        cell_type = self.xls_sheet.cell_type(row, column)
-        value = self.xls_sheet.cell_value(row, column)
+        if (
+            self.xls_sheet.ragged_rows
+            and column >= self.xls_sheet.row_len(row)
+        ):
+            cell_type = xlrd.XL_CELL_EMPTY
+            value = ""
+        else:
+            cell_type = self.xls_sheet.cell_type(row, column)
+            value = self.xls_sheet.cell_value(row, column)
 
         if cell_type == xlrd.XL_CELL_DATE:
-            value = xldate_to_python_date(value, self._book_date_mode)
+            try:
+                value = xldate_to_python_date(value, self._book_date_mode)
+            except xlrd.xldate.XLDateError:
+                # not a calendar date, but it can still be a duration
+                if not self._is_duration(row, column):
+                    raise
+                value = datetime.timedelta(days=value)
         elif cell_type == xlrd.XL_CELL_NUMBER and self.__auto_detect_int:
             if has_no_digits_in_float(value):
                 value = int(value)
+        elif cell_type == xlrd.XL_CELL_BOOLEAN:
+            value = bool(value)
         elif cell_type == xlrd.XL_CELL_ERROR:
             value = DEFAULT_ERROR_VALUE
 
@@ -108,6 +127,14 @@ class XLSheet(ISheet):
                 else:
                     merged_cell.value = value
         return value
+
+    def _is_duration(self, row, column):
+        book = self.xls_sheet.book
+        if not book.formatting_info:
+            return False
+        style = book.xf_list[self.xls_sheet.cell_xf_index(row, column)]
+        number_format = book.format_map[style.format_key].format_str
+        return ELAPSED_TIME.search(number_format) is not None
 
     def _offset_hidden_indices(self, row, column):
         row = calculate_offsets(row, self.__hidden_rows)
