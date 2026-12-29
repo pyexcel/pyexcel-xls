@@ -7,6 +7,7 @@ unreleased - tbd
 **updated**
 
 #. Preserve boolean cell types when reading and writing back an XLS workbook.
+#. Read short and blank rows without an IndexError when ragged_rows is enabled.
 
 **Fixed**
 
