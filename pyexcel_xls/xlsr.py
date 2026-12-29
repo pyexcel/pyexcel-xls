@@ -8,6 +8,7 @@
     :license: New BSD License
 """
 
+import re
 import datetime
 
 import xlrd
@@ -26,6 +27,8 @@ XLS_KEYWORDS = [
     "ragged_rows",
 ]
 DEFAULT_ERROR_VALUE = "#N/A"
+# [h], [mm] and so on count past a full day, hour or minute
+ELAPSED_TIME = re.compile(r"\[(h+|m+|s+)\]", re.IGNORECASE)
 
 
 class MergedCell(object):
@@ -101,7 +104,13 @@ class XLSheet(ISheet):
             value = self.xls_sheet.cell_value(row, column)
 
         if cell_type == xlrd.XL_CELL_DATE:
-            value = xldate_to_python_date(value, self._book_date_mode)
+            try:
+                value = xldate_to_python_date(value, self._book_date_mode)
+            except xlrd.xldate.XLDateError:
+                # not a calendar date, but it can still be a duration
+                if not self._is_duration(row, column):
+                    raise
+                value = datetime.timedelta(days=value)
         elif cell_type == xlrd.XL_CELL_NUMBER and self.__auto_detect_int:
             if has_no_digits_in_float(value):
                 value = int(value)
@@ -118,6 +127,14 @@ class XLSheet(ISheet):
                 else:
                     merged_cell.value = value
         return value
+
+    def _is_duration(self, row, column):
+        book = self.xls_sheet.book
+        if not book.formatting_info:
+            return False
+        style = book.xf_list[self.xls_sheet.cell_xf_index(row, column)]
+        number_format = book.format_map[style.format_key].format_str
+        return ELAPSED_TIME.search(number_format) is not None
 
     def _offset_hidden_indices(self, row, column):
         row = calculate_offsets(row, self.__hidden_rows)
