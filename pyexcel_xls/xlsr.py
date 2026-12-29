@@ -90,8 +90,15 @@ class XLSheet(ISheet):
         """
         if self._keywords.get("skip_hidden_row_and_column") is True:
             row, column = self._offset_hidden_indices(row, column)
-        cell_type = self.xls_sheet.cell_type(row, column)
-        value = self.xls_sheet.cell_value(row, column)
+        if (
+            self.xls_sheet.ragged_rows
+            and column >= self.xls_sheet.row_len(row)
+        ):
+            cell_type = xlrd.XL_CELL_EMPTY
+            value = ""
+        else:
+            cell_type = self.xls_sheet.cell_type(row, column)
+            value = self.xls_sheet.cell_value(row, column)
 
         if cell_type == xlrd.XL_CELL_DATE:
             value = xldate_to_python_date(value, self._book_date_mode)
