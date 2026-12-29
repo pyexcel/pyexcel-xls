@@ -1,16 +1,13 @@
 Change log
 ================================================================================
 
-unreleased - tbd
+0.7.3 - 27.12.2026
 --------------------------------------------------------------------------------
 
 **updated**
 
 #. Preserve boolean cell types when reading and writing back an XLS workbook.
 #. Read short and blank rows without an IndexError when ragged_rows is enabled.
-
-**Fixed**
-
 #. Hidden columns and rows outside the data no longer truncate the sheet
 #. Read durations that are not valid calendar dates, such as 30 hours, as
    timedelta
