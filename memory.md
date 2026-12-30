@@ -13,6 +13,7 @@ Read alongside [AGENT.md](AGENT.md), including its existing changelog and versio
 - `xlsw.py`: `XLSWriter` creates an `xlwt.Workbook`, adds sheets through `XLSheetWriter`, and saves on close. An empty book raises `NotImplementedError`. The writer converts date, time, datetime, and timedelta values to Excel serial values with number formats. Timedelta values do not necessarily round-trip as timedeltas; the README notes they may be read as datetimes. XLS has a limited row count; it is not a substitute for large XLSX files.
 - Fonts, colors, charts, and password-protected spreadsheet reading are outside the README's stated support. Do not assume the plugin preserves formatting or formulas.
 - With xlrd `ragged_rows` enabled, missing trailing cells are treated as empty after mapping hidden indices, preserving the normal sheet width. See tests/test_hidden.py.
+- The value of a merged range is read from its first cell in `XLSheet.__init__`, before hidden rows and columns are collected, so it survives when that cell is hidden. See tests/test_merged_hidden.py.
 
 ## Dependencies and tests
 - Runtime dependencies in `requirements.txt` and `pyexcel-xls.yml` are `pyexcel-io>=0.6.2`, `xlrd`, and `xlwt`; project metadata declares Python >=3.6. `tests/requirements.txt` lists test dependencies including pyexcel and pytest.
