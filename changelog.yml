@@ -8,6 +8,7 @@ releases:
     - Read midnight as a time, like the other times of the day, not as 1 January 1900.
     - Keep the milliseconds of dates, times and durations when reading and writing XLS files.
     - Keep the value of a merged range when its first row or column is hidden.
+    - Write NumPy numbers and fractions to XLS files instead of raising an exception.
   date: tbd
   version: 0.7.4
 - changes:
