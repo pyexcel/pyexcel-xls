@@ -65,6 +65,10 @@ class XLSheet(ISheet):
             for merged_cell_ranges in sheet.merged_cells:
                 merged_cells = MergedCell(*merged_cell_ranges)
                 merged_cells.register_cells(self.__merged_cells)
+                # The first cell holds the value. Read it before hidden
+                # rows and columns are known, as they may skip that cell.
+                row, _, column, _ = merged_cell_ranges
+                self.cell_value(row, column)
         if keywords.get("skip_hidden_row_and_column") is True:
             for col_index, info in self.xls_sheet.colinfo_map.items():
                 # formatting can cover columns beyond the data
