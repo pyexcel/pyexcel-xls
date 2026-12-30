@@ -231,9 +231,7 @@ def xldate_to_python_date(value, date_mode):
     date_tuple = xlrd.xldate_as_tuple(value, date_mode)
 
     ret = None
-    if date_tuple == (0, 0, 0, 0, 0, 0):
-        ret = datetime.datetime(1900, 1, 1, 0, 0, 0)
-    elif date_tuple[0:3] == (0, 0, 0):
+    if date_tuple[0:3] == (0, 0, 0):
         ret = datetime.time(date_tuple[3], date_tuple[4], date_tuple[5])
     elif date_tuple[3:6] == (0, 0, 0):
         ret = datetime.date(date_tuple[0], date_tuple[1], date_tuple[2])
