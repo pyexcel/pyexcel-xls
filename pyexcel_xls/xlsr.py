@@ -228,12 +228,18 @@ def xldate_to_python_date(value, date_mode):
     """
     convert xl date to python date
     """
-    date_tuple = xlrd.xldate_as_tuple(value, date_mode)
+    # xlrd rounds to the nearest second, but Excel keeps milliseconds
+    days, fraction = divmod(value, 1)
+    seconds, milliseconds = divmod(round(fraction * 86_400_000), 1000)
+    date_tuple = xlrd.xldate_as_tuple(days + seconds / 86_400, date_mode)
+    microseconds = milliseconds * 1000
 
     ret = None
     if date_tuple[0:3] == (0, 0, 0):
-        ret = datetime.time(date_tuple[3], date_tuple[4], date_tuple[5])
-    elif date_tuple[3:6] == (0, 0, 0):
+        ret = datetime.time(
+            date_tuple[3], date_tuple[4], date_tuple[5], microseconds
+        )
+    elif date_tuple[3:6] == (0, 0, 0) and not microseconds:
         ret = datetime.date(date_tuple[0], date_tuple[1], date_tuple[2])
     else:
         ret = datetime.datetime(
@@ -243,5 +249,6 @@ def xldate_to_python_date(value, date_mode):
             date_tuple[3],
             date_tuple[4],
             date_tuple[5],
+            microseconds,
         )
     return ret
