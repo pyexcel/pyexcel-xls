@@ -117,7 +117,7 @@ class XLSheet(ISheet):
         elif cell_type == xlrd.XL_CELL_BOOLEAN:
             value = bool(value)
         elif cell_type == xlrd.XL_CELL_ERROR:
-            value = DEFAULT_ERROR_VALUE
+            value = xlrd.error_text_from_code.get(value, DEFAULT_ERROR_VALUE)
 
         if self.__merged_cells:
             merged_cell = self.__merged_cells.get("%s-%s" % (row, column))
