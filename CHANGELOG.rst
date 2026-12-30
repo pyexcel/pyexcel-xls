@@ -6,6 +6,8 @@ Change log
 
 **updated**
 
+#. Read error cells as their own error, such as '#DIV/0!', instead of always
+   '#N/A'.
 #. Read midnight as a time, like the other times of the day, not as 1 January
    1900.
 #. Keep the milliseconds of dates, times and durations when reading and writing
