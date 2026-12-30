@@ -24,6 +24,23 @@ def test_complex_hidden_sheets():
     assert data["Sheet1"] == expected
 
 
+def test_hidden_rows_and_columns_written_out_of_order(tmp_path):
+    book = xlwt.Workbook()
+    sheet = book.add_sheet("s")
+    for index in (2, 1):
+        sheet.row(index).hidden = True
+        sheet.col(index).hidden = True
+    for row in range(4):
+        for column in range(4):
+            sheet.write(row, column, 10 * row + column)
+    path = str(tmp_path / "hidden.xls")
+    book.save(path)
+
+    data = get_data(path, skip_hidden_row_and_column=True)
+
+    assert data["s"] == [[0, 3], [30, 33]]
+
+
 @pytest.mark.parametrize("axis", ["row", "col"])
 def test_hidden_indices_outside_the_data(tmp_path, axis):
     book = xlwt.Workbook()

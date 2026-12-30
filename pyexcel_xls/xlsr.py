@@ -73,6 +73,9 @@ class XLSheet(ISheet):
             for row_index, info in self.xls_sheet.rowinfo_map.items():
                 if info.hidden == 1 and row_index < sheet.nrows:
                     self.__hidden_rows.append(row_index)
+            # calculate_offsets expects indices in ascending sheet order.
+            self.__hidden_cols.sort()
+            self.__hidden_rows.sort()
 
     @property
     def name(self):
