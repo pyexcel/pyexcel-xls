@@ -4,6 +4,12 @@ releases:
 - changes:
   - action: updated
     details:
+    - Read midnight as a time, like the other times of the day, not as 1 January 1900.
+  date: tbd
+  version: 0.7.4
+- changes:
+  - action: updated
+    details:
     - Preserve boolean cell types when reading and writing back an XLS workbook.
     - Read short and blank rows without an IndexError when ragged_rows is enabled.
     - 'Hidden columns and rows outside the data no longer truncate the sheet'
