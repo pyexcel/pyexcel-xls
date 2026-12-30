@@ -1,6 +1,6 @@
 
 
-11 contributors
+12 contributors
 ================================================================================
 
 In alphabetical order:
@@ -15,4 +15,5 @@ In alphabetical order:
 * `Orxan Mammadov <https://github.com/orxanmammadov>`_
 * `Peter Carnesciali <https://github.com/pcarn>`_
 * `resenorlando <https://github.com/resenorlando>`_
+* `ScrolListry <https://github.com/ScrolListry>`_
 * `Vincent Raspal <https://github.com/vinraspa>`_
