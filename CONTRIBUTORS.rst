@@ -1,6 +1,6 @@
 
 
-10 contributors
+11 contributors
 ================================================================================
 
 In alphabetical order:
@@ -14,4 +14,5 @@ In alphabetical order:
 * `Mrunmayee Daware <https://github.com/Mrun25>`_
 * `Orxan Mammadov <https://github.com/orxanmammadov>`_
 * `Peter Carnesciali <https://github.com/pcarn>`_
+* `resenorlando <https://github.com/resenorlando>`_
 * `Vincent Raspal <https://github.com/vinraspa>`_
