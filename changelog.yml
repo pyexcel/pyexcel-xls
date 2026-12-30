@@ -4,6 +4,12 @@ releases:
 - changes:
   - action: updated
     details:
+    - Skip hidden rows and columns even when the XLS records are out of order.
+  version: unreleased
+  date: tbd
+- changes:
+  - action: updated
+    details:
     - Preserve boolean cell types when reading and writing back an XLS workbook.
     - Read short and blank rows without an IndexError when ragged_rows is enabled.
     - 'Hidden columns and rows outside the data no longer truncate the sheet'
