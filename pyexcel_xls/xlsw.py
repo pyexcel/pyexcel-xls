@@ -19,6 +19,7 @@ DEFAULT_DATE_FORMAT = "DD/MM/YY"
 DEFAULT_TIME_FORMAT = "HH:MM:SS"
 DEFAULT_LONGTIME_FORMAT = "[HH]:MM:SS"
 DEFAULT_DATETIME_FORMAT = "%s %s" % (DEFAULT_DATE_FORMAT, DEFAULT_TIME_FORMAT)
+MICROSECONDS_PER_DAY = 86_400_000_000
 EMPTY_SHEET_NOT_ALLOWED = "xlwt does not support a book without any sheets"
 
 
@@ -51,11 +52,13 @@ class XLSheetWriter(ISheetWriter):
                     value.minute,
                     value.second,
                 ]
+                microsecond = value.microsecond
                 value = xlrd.xldate.xldate_from_datetime_tuple(tmp_array, 0)
+                value += microsecond / MICROSECONDS_PER_DAY
                 style = XFStyle()
                 style.num_format_str = DEFAULT_DATETIME_FORMAT
             elif isinstance(value, datetime.timedelta):
-                value = value.days + value.seconds / 86_400
+                value = value / datetime.timedelta(days=1)
                 style = XFStyle()
                 style.num_format_str = DEFAULT_LONGTIME_FORMAT
             elif isinstance(value, datetime.date):
@@ -65,7 +68,9 @@ class XLSheetWriter(ISheetWriter):
                 style.num_format_str = DEFAULT_DATE_FORMAT
             elif isinstance(value, datetime.time):
                 tmp_array = [value.hour, value.minute, value.second]
+                microsecond = value.microsecond
                 value = xlrd.xldate.xldate_from_time_tuple(tmp_array)
+                value += microsecond / MICROSECONDS_PER_DAY
                 style = XFStyle()
                 style.num_format_str = DEFAULT_TIME_FORMAT
             if style:
