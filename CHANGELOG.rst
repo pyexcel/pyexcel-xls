@@ -8,6 +8,8 @@ Change log
 
 #. Read midnight as a time, like the other times of the day, not as 1 January
    1900.
+#. Keep the milliseconds of dates, times and durations when reading and writing
+   XLS files.
 #. Keep the value of a merged range when its first row or column is hidden.
 
 0.7.3 - 27.12.2026
