@@ -9,6 +9,7 @@
 """
 
 import datetime
+from numbers import Real, Integral
 
 import xlrd
 from xlwt import XFStyle, Workbook
@@ -41,6 +42,12 @@ class XLSheetWriter(ISheetWriter):
         write a row into the file
         """
         for i, value in enumerate(array):
+            if not isinstance(value, (int, float)):
+                # xlwt does not know other numbers, such as numpy.int64
+                if isinstance(value, Integral):
+                    value = int(value)
+                elif isinstance(value, Real):
+                    value = float(value)
             style = None
             tmp_array = []
             if isinstance(value, datetime.datetime):
