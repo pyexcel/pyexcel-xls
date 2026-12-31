@@ -13,6 +13,8 @@ Change log
 #. Keep the milliseconds of dates, times and durations when reading and writing
    XLS files.
 #. Keep the value of a merged range when its first row or column is hidden.
+#. Write NumPy numbers and fractions to XLS files instead of raising an
+   exception.
 
 0.7.3 - 27.12.2026
 --------------------------------------------------------------------------------
