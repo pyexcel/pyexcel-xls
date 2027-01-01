@@ -172,6 +172,9 @@ class XLSReader(IReader):
         xlrd_params = self._extract_xlrd_params()
         if self.__skip_hidden_row_column and file_type == "xls":
             xlrd_params["formatting_info"] = True
+        elif file_type == "xls":
+            # Elapsed times need their number format even for visible rows.
+            xlrd_params.setdefault("formatting_info", True)
         if self.__detect_merged_cells:
             xlrd_params["formatting_info"] = True
 

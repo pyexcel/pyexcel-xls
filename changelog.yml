@@ -9,6 +9,7 @@ releases:
     - Keep the milliseconds of dates, times and durations when reading and writing XLS files.
     - Keep the value of a merged range when its first row or column is hidden.
     - Write NumPy numbers and fractions to XLS files instead of raising an exception.
+    - Read elapsed times in XLS files even when hidden rows and columns are included.
   date: tbd
   version: 0.7.4
 - changes:
