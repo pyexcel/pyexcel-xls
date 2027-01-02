@@ -29,13 +29,21 @@ class XLSheetWriter(ISheetWriter):
     xls sheet writer
     """
 
-    def __init__(self, xls_book, xls_sheet, sheet_name):
+    def __init__(self, xls_book, xls_sheet, sheet_name, styles=None):
         if sheet_name is None:
             sheet_name = constants.DEFAULT_SHEET_NAME
         self._xls_book = xls_book
         self._xls_sheet = xls_sheet
         self._xls_sheet = self._xls_book.add_sheet(sheet_name)
         self.current_row = 0
+        self._styles = {} if styles is None else styles
+
+    def _style_for(self, number_format):
+        if number_format not in self._styles:
+            style = XFStyle()
+            style.num_format_str = number_format
+            self._styles[number_format] = style
+        return self._styles[number_format]
 
     def write_row(self, array):
         """
@@ -62,24 +70,20 @@ class XLSheetWriter(ISheetWriter):
                 microsecond = value.microsecond
                 value = xlrd.xldate.xldate_from_datetime_tuple(tmp_array, 0)
                 value += microsecond / MICROSECONDS_PER_DAY
-                style = XFStyle()
-                style.num_format_str = DEFAULT_DATETIME_FORMAT
+                style = self._style_for(DEFAULT_DATETIME_FORMAT)
             elif isinstance(value, datetime.timedelta):
                 value = value / datetime.timedelta(days=1)
-                style = XFStyle()
-                style.num_format_str = DEFAULT_LONGTIME_FORMAT
+                style = self._style_for(DEFAULT_LONGTIME_FORMAT)
             elif isinstance(value, datetime.date):
                 tmp_array = [value.year, value.month, value.day]
                 value = xlrd.xldate.xldate_from_date_tuple(tmp_array, 0)
-                style = XFStyle()
-                style.num_format_str = DEFAULT_DATE_FORMAT
+                style = self._style_for(DEFAULT_DATE_FORMAT)
             elif isinstance(value, datetime.time):
                 tmp_array = [value.hour, value.minute, value.second]
                 microsecond = value.microsecond
                 value = xlrd.xldate.xldate_from_time_tuple(tmp_array)
                 value += microsecond / MICROSECONDS_PER_DAY
-                style = XFStyle()
-                style.num_format_str = DEFAULT_TIME_FORMAT
+                style = self._style_for(DEFAULT_TIME_FORMAT)
             if style:
                 self._xls_sheet.write(self.current_row, i, value, style)
             else:
@@ -104,12 +108,14 @@ class XLSWriter(IWriter):
         **keywords,
     ):
         self.file_alike_object = file_alike_object
+        # The XLS style limit applies to the whole workbook.
+        self._styles = {}
         self.work_book = Workbook(
             style_compression=style_compression, encoding=encoding
         )
 
     def create_sheet(self, name):
-        return XLSheetWriter(self.work_book, None, name)
+        return XLSheetWriter(self.work_book, None, name, self._styles)
 
     def write(self, incoming_dict):
         if incoming_dict:
