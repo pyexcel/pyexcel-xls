@@ -172,6 +172,7 @@ class XLSReader(IReader):
         xlrd_params = self._extract_xlrd_params()
         if self.__skip_hidden_row_column and file_type == "xls":
             xlrd_params["formatting_info"] = True
+            self._keywords.setdefault("skip_hidden_row_and_column", True)
         if self.__detect_merged_cells:
             xlrd_params["formatting_info"] = True
 

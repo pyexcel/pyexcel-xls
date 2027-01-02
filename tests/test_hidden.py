@@ -6,6 +6,25 @@ import xlwt
 from pyexcel_xls import get_data
 
 
+def test_hidden_rows_and_columns_are_skipped_by_default(tmp_path):
+    book = xlwt.Workbook()
+    sheet = book.add_sheet("sales")
+    for row, amount in enumerate([40, 60, 100]):
+        sheet.write(row, 0, amount)
+        sheet.write(row, 1, "notes")
+    sheet.row(2).hidden = True  # subtotal
+    sheet.col(1).hidden = True
+    path = str(tmp_path / "sales.xls")
+    book.save(path)
+
+    assert get_data(path)["sales"] == [[40], [60]]
+    assert get_data(path, skip_hidden_row_and_column=False)["sales"] == [
+        [40, "notes"],
+        [60, "notes"],
+        [100, "notes"],
+    ]
+
+
 def test_simple_hidden_sheets():
     data = get_data(
         os.path.join("tests", "fixtures", "hidden.xls"),
