@@ -9,6 +9,7 @@ releases:
     - Keep the milliseconds of dates, times and durations when reading and writing XLS files.
     - Keep the value of a merged range when its first row or column is hidden.
     - Write NumPy numbers and fractions to XLS files instead of raising an exception.
+    - Reuse date and time styles across sheets to avoid the XLS style limit when style_compression is 0 or 1.
   date: tbd
   version: 0.7.4
 - changes:
